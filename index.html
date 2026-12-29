@@ -13,7 +13,6 @@
     padding: 15px;
   }
 
-  /* Верхняя панель */
   .topbar {
     display: flex;
     justify-content: space-between;
@@ -31,7 +30,6 @@
   }
   .nav {
     display: flex;
-    gap: 0;
     background: #ff5a1f;
     border: 3px solid #000;
     flex-wrap: wrap;
@@ -49,7 +47,6 @@
   .nav span:hover { background: #000; color: #ff5a1f; }
   .nav span.active { background: #000; color: #ff5a1f; }
 
-  /* Сетка */
   .grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -74,7 +71,19 @@
   .cell.purple { background: #c9a2d6; color: #000; }
   .cell.lightblue { background: #7bd1e8; color: #000; }
   .cell.orange { background: #ff9d3b; color: #000; }
-  .cell.white { background: #fff; color: #000; }
+
+  /* Фото-блоки */
+  .cell.photo {
+    padding: 0;
+  }
+  .cell.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
 
   .cell h2 {
     font-size: 2.4em;
@@ -90,18 +99,12 @@
     line-height: 1.4;
   }
 
-  .cell .emoji {
-    font-size: 5em;
-    line-height: 1;
-    margin-bottom: 10px;
-  }
+  .cell .emoji { font-size: 5em; line-height: 1; margin-bottom: 10px; }
 
-  /* Размеры блоков */
   .span-2 { grid-column: span 2; }
   .span-row-2 { grid-row: span 2; }
   .tall { grid-row: span 2; }
 
-  /* Маленькие карточки внутри блока */
   .mini-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -121,13 +124,6 @@
     min-height: 70px;
   }
   .mini .icon { font-size: 2em; }
-
-  /* Текст-заглушка */
-  .big-title {
-    font-size: 3em;
-    line-height: 0.9;
-    text-transform: uppercase;
-  }
 
   @media (max-width: 800px) {
     .grid { grid-template-columns: 1fr 1fr; }
@@ -157,47 +153,42 @@
 </div>
 
 <div class="grid">
-  <!-- Большой зелёный блок -->
-  <div class="cell green span-row-2 tall">
-    <div class="emoji">🤖</div>
-    <h2>Iron Man</h2>
-    <p>Гений, миллиардер, плейбой, филантроп.</p>
+  <!-- Фото-блок 1 -->
+  <div class="cell photo span-row-2 tall">
+    <img src="tony1.jpg" alt="Tony Stark">
   </div>
 
-  <!-- Синий блок -->
-  <div class="cell blue">
-    <h2>Sorry<br>Gone<br>Fishin'</h2>
-    <p>Stark Industries</p>
+  <!-- Фото-блок 2 -->
+  <div class="cell photo blue">
+    <img src="tony2.jpg" alt="Iron Man">
   </div>
 
-  <!-- Красный блок -->
-  <div class="cell red">
-    <div class="emoji">🚀</div>
-    <h2>Mark LXXXV</h2>
-    <p>Скорость до 3 Махов.</p>
+  <!-- Фото-блок 3 -->
+  <div class="cell photo red">
+    <img src="tony3.jpg" alt="Armor">
   </div>
 
-  <!-- Жёлтый блок -->
+  <!-- Жёлтый -->
   <div class="cell yellow">
     <div class="emoji">⚡</div>
     <h2>Реактор</h2>
     <p>Дуговой реактор в груди.</p>
   </div>
 
-  <!-- Голубой блок -->
+  <!-- Голубой -->
   <div class="cell lightblue">
     <div class="emoji">🧠</div>
     <h2>J.A.R.V.I.S.</h2>
     <p>Искусственный интеллект.</p>
   </div>
 
-  <!-- Фиолетовый блок -->
+  <!-- Фиолетовый -->
   <div class="cell purple">
     <div class="emoji">💬</div>
     <h2>«Я — Железный человек»</h2>
   </div>
 
-  <!-- Оранжевый блок с мини-карточками -->
+  <!-- Оранжевый -->
   <div class="cell orange span-2">
     <h2>Armor</h2>
     <div class="mini-grid">
