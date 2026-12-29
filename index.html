@@ -72,9 +72,9 @@
   .cell.lightblue { background: #7bd1e8; color: #000; }
   .cell.orange { background: #ff9d3b; color: #000; }
 
-  /* Фото-блоки */
   .cell.photo { padding: 0; }
-  .cell.photo img {
+  .cell.photo img,
+  .cell.photo video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -160,9 +160,11 @@
     <img src="tony5.jpg" alt="Iron Man">
   </div>
 
-  <!-- Фото-блок 3 -->
+  <!-- Видео-блок вместо третьего фото -->
   <div class="cell photo red">
-    <img src="tony6.jpg" alt="Armor">
+    <video autoplay loop muted playsinline>
+      <source src="reactor.mp4" type="video/mp4">
+    </video>
   </div>
 
   <!-- Жёлтый -->
