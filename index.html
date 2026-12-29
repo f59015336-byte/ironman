@@ -68,12 +68,32 @@
     display: block;
   }
 
-  /* Большой видео-блок: 2 колонки, 2 ряда */
   .video-big {
     grid-column: span 2;
     grid-row: span 2;
     min-height: 460px;
   }
+
+  /* Кнопка звука */
+  .mute-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: background 0.2s;
+  }
+  .mute-btn:hover { background: #000; }
 
   @media (max-width: 800px) {
     .grid { grid-template-columns: 1fr 1fr; }
@@ -101,9 +121,10 @@
 <div class="grid">
   <!-- Большой видео-блок -->
   <div class="cell video-big">
-    <video autoplay loop muted playsinline>
+    <video id="reactorVideo" autoplay loop muted playsinline>
       <source src="reactor.mp4" type="video/mp4">
     </video>
+    <button class="mute-btn" id="muteBtn" onclick="toggleMute()">🔇</button>
   </div>
 
   <!-- Картинки -->
@@ -115,6 +136,17 @@
 </div>
 
 <script>
+  const video = document.getElementById('reactorVideo');
+  const btn = document.getElementById('muteBtn');
+
+  function toggleMute() {
+    video.muted = !video.muted;
+    btn.textContent = video.muted ? '🔇' : '🔊';
+    if (!video.muted) {
+      video.play().catch(() => {});
+    }
+  }
+
   document.querySelectorAll('.nav span').forEach(s => {
     s.addEventListener('click', () => {
       document.querySelectorAll('.nav span').forEach(x => x.classList.remove('active'));
