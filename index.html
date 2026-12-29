@@ -7,113 +7,159 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    background: #0a0a0a url('bg.jpg') center/cover fixed no-repeat;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #05070d url('bg.jpg') center/cover fixed no-repeat;
     color: #fff;
     min-height: 100vh;
     position: relative;
+    overflow-x: hidden;
   }
   body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.55);
+    background: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.25), rgba(0,0,0,0.85));
     z-index: 0;
+  }
+
+  /* Лёгкое свечение */
+  .glow {
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255,60,0,0.25), transparent 70%);
+    filter: blur(40px);
+    z-index: 1;
+    pointer-events: none;
   }
 
   .content {
     position: relative;
     z-index: 10;
-    max-width: 1000px;
+    max-width: 1050px;
     margin: 0 auto;
-    padding: 80px 20px 40px;
-    min-height: 70vh;
+    padding: 70px 25px 50px;
+    min-height: 72vh;
   }
 
   .tab-content {
     display: none;
-    animation: fadeIn 0.4s ease;
+    animation: fadeUp 0.5s cubic-bezier(.2,.8,.2,1);
   }
   .tab-content.active { display: block; }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(15px); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   .tab-content h1 {
-    font-size: 2.5em;
+    font-size: 3em;
     text-transform: uppercase;
-    margin-bottom: 20px;
-    text-shadow: 0 0 20px rgba(255,0,0,0.6);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #fff, #ff6a00, #ff2a2a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 40px rgba(255,60,0,0.3);
   }
   .tab-content p {
     font-size: 1.05em;
-    line-height: 1.6;
-    color: #ddd;
-    max-width: 600px;
-    margin-bottom: 20px;
+    line-height: 1.7;
+    color: #cfcfcf;
+    max-width: 620px;
+    margin-bottom: 25px;
   }
 
   .gallery {
     display: flex;
-    gap: 20px;
+    gap: 22px;
     flex-wrap: wrap;
-    margin-top: 25px;
+    margin-top: 30px;
   }
   .gallery img {
-    width: 220px;
-    height: 300px;
+    width: 230px;
+    height: 320px;
     object-fit: cover;
-    border-radius: 12px;
-    border: 2px solid rgba(255,255,255,0.15);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-    transition: transform 0.25s;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,60,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    filter: saturate(1.05);
   }
-  .gallery img:hover { transform: scale(1.04); }
+  .gallery img:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 40px rgba(255,60,0,0.5);
+  }
 
-  /* Меню как на скрине */
-  .menu {
+  /* Меню */
+  .menu-wrap {
     position: relative;
     z-index: 20;
     display: flex;
     justify-content: center;
-    gap: 2px;
-    max-width: 900px;
-    margin: 30px auto 0;
-    background: linear-gradient(180deg, #2a2a2a 0%, #111 100%);
-    border-radius: 14px;
+    padding: 0 20px 40px;
+  }
+  .menu {
+    display: flex;
+    gap: 4px;
+    background: rgba(15,15,20,0.65);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
     padding: 6px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
-    border: 1px solid #000;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.15);
+    max-width: 900px;
+    width: 100%;
   }
   .menu button {
     flex: 1;
     background: transparent;
     border: none;
-    color: #bbb;
+    color: #aaa;
     font-size: 0.95em;
     font-weight: 600;
-    padding: 14px 10px;
+    padding: 15px 10px;
     cursor: pointer;
-    border-radius: 10px;
-    transition: all 0.2s;
-    text-transform: capitalize;
+    border-radius: 13px;
+    transition: all 0.25s;
+    position: relative;
   }
   .menu button:hover { color: #fff; background: rgba(255,255,255,0.06); }
   .menu button.active {
     color: #fff;
-    background: linear-gradient(180deg, #555 0%, #222 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    background: linear-gradient(180deg, rgba(255,90,30,0.35), rgba(255,30,30,0.15));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 0 25px rgba(255,60,0,0.35);
+  }
+  .menu button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+    height: 2px;
+    background: #ff5a1f;
+    border-radius: 2px;
+    box-shadow: 0 0 12px #ff5a1f;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 650px) {
+    .tab-content h1 { font-size: 2em; }
     .menu { flex-wrap: wrap; }
-    .menu button { flex: 1 1 30%; font-size: 0.8em; padding: 10px 5px; }
-    .gallery img { width: 100%; height: 220px; }
+    .menu button { flex: 1 1 28%; font-size: 0.78em; padding: 12px 5px; }
+    .gallery img { width: 100%; height: 240px; }
+    .content { padding-top: 50px; }
   }
 </style>
 </head>
 <body>
+<div class="glow"></div>
 
 <div class="content">
   <div class="tab-content active" id="home">
@@ -162,12 +208,14 @@
   </div>
 </div>
 
-<div class="menu">
-  <button class="active" onclick="showTab('home', this)">Home</button>
-  <button onclick="showTab('about', this)">About Us</button>
-  <button onclick="showTab('portfolio', this)">Portfolio</button>
-  <button onclick="showTab('offer', this)">Offer</button>
-  <button onclick="showTab('contact', this)">Contact</button>
+<div class="menu-wrap">
+  <div class="menu">
+    <button class="active" onclick="showTab('home', this)">Home</button>
+    <button onclick="showTab('about', this)">About Us</button>
+    <button onclick="showTab('portfolio', this)">Portfolio</button>
+    <button onclick="showTab('offer', this)">Offer</button>
+    <button onclick="showTab('contact', this)">Contact</button>
+  </div>
 </div>
 
 <script>
