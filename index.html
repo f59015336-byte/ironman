@@ -7,224 +7,217 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: #05070d url('bg.jpg') center/cover fixed no-repeat;
-    color: #fff;
-    min-height: 100vh;
-    position: relative;
-    overflow-x: hidden;
-  }
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.25), rgba(0,0,0,0.85));
-    z-index: 0;
-  }
-
-  /* Лёгкое свечение */
-  .glow {
-    position: fixed;
-    top: -200px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 800px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(255,60,0,0.25), transparent 70%);
-    filter: blur(40px);
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  .content {
-    position: relative;
-    z-index: 10;
-    max-width: 1050px;
-    margin: 0 auto;
-    padding: 70px 25px 50px;
-    min-height: 72vh;
-  }
-
-  .tab-content {
-    display: none;
-    animation: fadeUp 0.5s cubic-bezier(.2,.8,.2,1);
-  }
-  .tab-content.active { display: block; }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(25px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .tab-content h1 {
-    font-size: 3em;
-    text-transform: uppercase;
-    font-weight: 800;
-    letter-spacing: -1px;
-    margin-bottom: 15px;
-    background: linear-gradient(90deg, #fff, #ff6a00, #ff2a2a);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-shadow: 0 0 40px rgba(255,60,0,0.3);
-  }
-  .tab-content p {
-    font-size: 1.05em;
-    line-height: 1.7;
-    color: #cfcfcf;
-    max-width: 620px;
-    margin-bottom: 25px;
-  }
-
-  .gallery {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-  }
-  .gallery img {
-    width: 230px;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 18px;
-    border: 1px solid rgba(255,255,255,0.15);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,60,0,0.2);
-    transition: transform 0.3s, box-shadow 0.3s;
-    filter: saturate(1.05);
-  }
-  .gallery img:hover {
-    transform: translateY(-6px) scale(1.03);
-    box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 40px rgba(255,60,0,0.5);
-  }
-
-  /* Меню */
-  .menu-wrap {
-    position: relative;
-    z-index: 20;
-    display: flex;
-    justify-content: center;
-    padding: 0 20px 40px;
-  }
-  .menu {
-    display: flex;
-    gap: 4px;
-    background: rgba(15,15,20,0.65);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 18px;
-    padding: 6px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.15);
-    max-width: 900px;
-    width: 100%;
-  }
-  .menu button {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: #aaa;
-    font-size: 0.95em;
-    font-weight: 600;
-    padding: 15px 10px;
-    cursor: pointer;
-    border-radius: 13px;
-    transition: all 0.25s;
-    position: relative;
-  }
-  .menu button:hover { color: #fff; background: rgba(255,255,255,0.06); }
-  .menu button.active {
-    color: #fff;
-    background: linear-gradient(180deg, rgba(255,90,30,0.35), rgba(255,30,30,0.15));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 0 25px rgba(255,60,0,0.35);
-  }
-  .menu button.active::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40%;
-    height: 2px;
+    font-family: 'Arial Black', 'Impact', system-ui, sans-serif;
     background: #ff5a1f;
-    border-radius: 2px;
-    box-shadow: 0 0 12px #ff5a1f;
+    color: #000;
+    padding: 15px;
   }
 
-  @media (max-width: 650px) {
-    .tab-content h1 { font-size: 2em; }
-    .menu { flex-wrap: wrap; }
-    .menu button { flex: 1 1 28%; font-size: 0.78em; padding: 12px 5px; }
-    .gallery img { width: 100%; height: 240px; }
-    .content { padding-top: 50px; }
+  /* Верхняя панель */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10px 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .logo {
+    font-size: 1.5em;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.85;
+    letter-spacing: -1px;
+  }
+  .nav {
+    display: flex;
+    gap: 0;
+    background: #ff5a1f;
+    border: 3px solid #000;
+    flex-wrap: wrap;
+  }
+  .nav span {
+    padding: 8px 18px;
+    font-size: 0.75em;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-right: 3px solid #000;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .nav span:last-child { border-right: none; }
+  .nav span:hover { background: #000; color: #ff5a1f; }
+  .nav span.active { background: #000; color: #ff5a1f; }
+
+  /* Сетка */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+
+  .cell {
+    border: 5px solid #000;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .cell.red { background: #e6261f; color: #fff; }
+  .cell.blue { background: #0f7ad6; color: #fff; }
+  .cell.yellow { background: #f5c400; color: #000; }
+  .cell.green { background: #a8d43a; color: #000; }
+  .cell.purple { background: #c9a2d6; color: #000; }
+  .cell.lightblue { background: #7bd1e8; color: #000; }
+  .cell.orange { background: #ff9d3b; color: #000; }
+  .cell.white { background: #fff; color: #000; }
+
+  .cell h2 {
+    font-size: 2.4em;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+  }
+  .cell p {
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 0.9em;
+    line-height: 1.4;
+  }
+
+  .cell .emoji {
+    font-size: 5em;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  /* Размеры блоков */
+  .span-2 { grid-column: span 2; }
+  .span-row-2 { grid-row: span 2; }
+  .tall { grid-row: span 2; }
+
+  /* Маленькие карточки внутри блока */
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .mini {
+    border: 3px solid #000;
+    background: #fff;
+    padding: 8px;
+    font-size: 0.6em;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+  }
+  .mini .icon { font-size: 2em; }
+
+  /* Текст-заглушка */
+  .big-title {
+    font-size: 3em;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 800px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .span-2 { grid-column: span 2; }
+    .span-row-2 { grid-row: auto; }
+    .tall { grid-row: auto; }
+    .cell h2 { font-size: 1.6em; }
+    .nav span { padding: 6px 10px; font-size: 0.65em; }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+    .span-2 { grid-column: auto; }
   }
 </style>
 </head>
 <body>
-<div class="glow"></div>
 
-<div class="content">
-  <div class="tab-content active" id="home">
-    <h1>Iron Man</h1>
-    <p>Гений, миллиардер, плейбой, филантроп. Тони Старк — создатель брони, которая изменила мир.</p>
-    <div class="gallery">
-      <img src="tony1.jpg" alt="Tony Stark">
-      <img src="tony2.jpg" alt="Iron Man">
-      <img src="tony3.jpg" alt="Armor">
-    </div>
-  </div>
-
-  <div class="tab-content" id="about">
-    <h1>About</h1>
-    <p>Тони Старк — основатель Stark Industries. Собрал первый костюм в пещере из металлолома.</p>
-    <div class="gallery">
-      <img src="tony1.jpg" alt="Tony Stark">
-      <img src="tony2.jpg" alt="Iron Man">
-    </div>
-  </div>
-
-  <div class="tab-content" id="portfolio">
-    <h1>Armor</h1>
-    <p>От Mark I до Mark LXXXV — 85 версий брони. Каждая лучше предыдущей.</p>
-    <div class="gallery">
-      <img src="tony2.jpg" alt="Armor">
-      <img src="tony3.jpg" alt="Armor">
-      <img src="tony1.jpg" alt="Tony">
-    </div>
-  </div>
-
-  <div class="tab-content" id="offer">
-    <h1>J.A.R.V.I.S.</h1>
-    <p>Искусственный интеллект, который управляет домом, костюмом и всем остальным.</p>
-    <div class="gallery">
-      <img src="tony3.jpg" alt="Jarvis">
-    </div>
-  </div>
-
-  <div class="tab-content" id="contact">
-    <h1>Contact</h1>
-    <p>Stark Industries. Связь через J.A.R.V.I.S.</p>
-    <div class="gallery">
-      <img src="tony1.jpg" alt="Contact">
-    </div>
+<div class="topbar">
+  <div class="logo">IRON<br>MAN</div>
+  <div class="nav">
+    <span class="active">Home</span>
+    <span>About</span>
+    <span>Armor</span>
+    <span>Jarvis</span>
+    <span>Contact</span>
   </div>
 </div>
 
-<div class="menu-wrap">
-  <div class="menu">
-    <button class="active" onclick="showTab('home', this)">Home</button>
-    <button onclick="showTab('about', this)">About Us</button>
-    <button onclick="showTab('portfolio', this)">Portfolio</button>
-    <button onclick="showTab('offer', this)">Offer</button>
-    <button onclick="showTab('contact', this)">Contact</button>
+<div class="grid">
+  <!-- Большой зелёный блок -->
+  <div class="cell green span-row-2 tall">
+    <div class="emoji">🤖</div>
+    <h2>Iron Man</h2>
+    <p>Гений, миллиардер, плейбой, филантроп.</p>
+  </div>
+
+  <!-- Синий блок -->
+  <div class="cell blue">
+    <h2>Sorry<br>Gone<br>Fishin'</h2>
+    <p>Stark Industries</p>
+  </div>
+
+  <!-- Красный блок -->
+  <div class="cell red">
+    <div class="emoji">🚀</div>
+    <h2>Mark LXXXV</h2>
+    <p>Скорость до 3 Махов.</p>
+  </div>
+
+  <!-- Жёлтый блок -->
+  <div class="cell yellow">
+    <div class="emoji">⚡</div>
+    <h2>Реактор</h2>
+    <p>Дуговой реактор в груди.</p>
+  </div>
+
+  <!-- Голубой блок -->
+  <div class="cell lightblue">
+    <div class="emoji">🧠</div>
+    <h2>J.A.R.V.I.S.</h2>
+    <p>Искусственный интеллект.</p>
+  </div>
+
+  <!-- Фиолетовый блок -->
+  <div class="cell purple">
+    <div class="emoji">💬</div>
+    <h2>«Я — Железный человек»</h2>
+  </div>
+
+  <!-- Оранжевый блок с мини-карточками -->
+  <div class="cell orange span-2">
+    <h2>Armor</h2>
+    <div class="mini-grid">
+      <div class="mini"><span class="icon">🦾</span>Mark I</div>
+      <div class="mini"><span class="icon">🦿</span>Mark III</div>
+      <div class="mini"><span class="icon">⚙️</span>Mark XLII</div>
+      <div class="mini"><span class="icon">🔴</span>Mark L</div>
+      <div class="mini"><span class="icon">⚡</span>Mark LXXXV</div>
+      <div class="mini"><span class="icon">🤖</span>Hulkbuster</div>
+    </div>
   </div>
 </div>
 
 <script>
-  function showTab(id, btn) {
-    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    document.querySelectorAll('.menu button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
+  document.querySelectorAll('.nav span').forEach(s => {
+    s.addEventListener('click', () => {
+      document.querySelectorAll('.nav span').forEach(x => x.classList.remove('active'));
+      s.classList.add('active');
+    });
+  });
 </script>
 </body>
 </html>
