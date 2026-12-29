@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron Man</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0a0a0a url('bg.jpg') center/cover fixed no-repeat;
+    color: #fff;
+    min-height: 100vh;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 0;
+  }
+
+  .content {
+    position: relative;
+    z-index: 10;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 80px 20px 40px;
+    min-height: 70vh;
+  }
+
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tab-content h1 {
+    font-size: 2.5em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255,0,0,0.6);
+  }
+  .tab-content p {
+    font-size: 1.05em;
+    line-height: 1.6;
+    color: #ddd;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+
+  .gallery {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+  }
+  .gallery img {
+    width: 220px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.15);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    transition: transform 0.25s;
+  }
+  .gallery img:hover { transform: scale(1.04); }
+
+  /* Меню как на скрине */
+  .menu {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    max-width: 900px;
+    margin: 30px auto 0;
+    background: linear-gradient(180deg, #2a2a2a 0%, #111 100%);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+    border: 1px solid #000;
+  }
+  .menu button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #bbb;
+    font-size: 0.95em;
+    font-weight: 600;
+    padding: 14px 10px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.2s;
+    text-transform: capitalize;
+  }
+  .menu button:hover { color: #fff; background: rgba(255,255,255,0.06); }
+  .menu button.active {
+    color: #fff;
+    background: linear-gradient(180deg, #555 0%, #222 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+
+  @media (max-width: 600px) {
+    .menu { flex-wrap: wrap; }
+    .menu button { flex: 1 1 30%; font-size: 0.8em; padding: 10px 5px; }
+    .gallery img { width: 100%; height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="content">
+  <div class="tab-content active" id="home">
+    <h1>Iron Man</h1>
+    <p>Гений, миллиардер, плейбой, филантроп. Тони Старк — создатель брони, которая изменила мир.</p>
+    <div class="gallery">
+      <img src="tony1.jpg" alt="Tony Stark">
+      <img src="tony2.jpg" alt="Iron Man">
+      <img src="tony3.jpg" alt="Armor">
+    </div>
+  </div>
+
+  <div class="tab-content" id="about">
+    <h1>About</h1>
+    <p>Тони Старк — основатель Stark Industries. Собрал первый костюм в пещере из металлолома.</p>
+    <div class="gallery">
+      <img src="tony1.jpg" alt="Tony Stark">
+      <img src="tony2.jpg" alt="Iron Man">
+    </div>
+  </div>
+
+  <div class="tab-content" id="portfolio">
+    <h1>Armor</h1>
+    <p>От Mark I до Mark LXXXV — 85 версий брони. Каждая лучше предыдущей.</p>
+    <div class="gallery">
+      <img src="tony2.jpg" alt="Armor">
+      <img src="tony3.jpg" alt="Armor">
+      <img src="tony1.jpg" alt="Tony">
+    </div>
+  </div>
+
+  <div class="tab-content" id="offer">
+    <h1>J.A.R.V.I.S.</h1>
+    <p>Искусственный интеллект, который управляет домом, костюмом и всем остальным.</p>
+    <div class="gallery">
+      <img src="tony3.jpg" alt="Jarvis">
+    </div>
+  </div>
+
+  <div class="tab-content" id="contact">
+    <h1>Contact</h1>
+    <p>Stark Industries. Связь через J.A.R.V.I.S.</p>
+    <div class="gallery">
+      <img src="tony1.jpg" alt="Contact">
+    </div>
+  </div>
+</div>
+
+<div class="menu">
+  <button class="active" onclick="showTab('home', this)">Home</button>
+  <button onclick="showTab('about', this)">About Us</button>
+  <button onclick="showTab('portfolio', this)">Portfolio</button>
+  <button onclick="showTab('offer', this)">Offer</button>
+  <button onclick="showTab('contact', this)">Contact</button>
+</div>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.menu button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
