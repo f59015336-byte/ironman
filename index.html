@@ -55,84 +55,33 @@
 
   .cell {
     border: 5px solid #000;
-    padding: 20px;
     position: relative;
     overflow: hidden;
-    min-height: 200px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    min-height: 220px;
   }
 
-  .cell.red { background: #e6261f; color: #fff; }
-  .cell.blue { background: #0f7ad6; color: #fff; }
-  .cell.yellow { background: #f5c400; color: #000; }
-  .cell.green { background: #a8d43a; color: #000; }
-  .cell.purple { background: #c9a2d6; color: #000; }
-  .cell.lightblue { background: #7bd1e8; color: #000; }
-  .cell.orange { background: #ff9d3b; color: #000; }
-
-  .cell.photo { padding: 0; }
-  .cell.photo img,
-  .cell.photo video {
+  .cell img,
+  .cell video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    position: absolute;
-    inset: 0;
   }
 
-  .cell h2 {
-    font-size: 2.4em;
-    text-transform: uppercase;
-    line-height: 0.9;
-    letter-spacing: -1px;
-    margin-bottom: 10px;
+  /* Большой видео-блок: 2 колонки, 2 ряда */
+  .video-big {
+    grid-column: span 2;
+    grid-row: span 2;
+    min-height: 460px;
   }
-  .cell p {
-    font-family: 'Segoe UI', sans-serif;
-    font-weight: 700;
-    font-size: 0.9em;
-    line-height: 1.4;
-  }
-  .cell .emoji { font-size: 5em; line-height: 1; margin-bottom: 10px; }
-
-  .span-2 { grid-column: span 2; }
-  .span-row-2 { grid-row: span 2; }
-  .tall { grid-row: span 2; }
-
-  .mini-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .mini {
-    border: 3px solid #000;
-    background: #fff;
-    padding: 8px;
-    font-size: 0.6em;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 70px;
-  }
-  .mini .icon { font-size: 2em; }
 
   @media (max-width: 800px) {
     .grid { grid-template-columns: 1fr 1fr; }
-    .span-2 { grid-column: span 2; }
-    .span-row-2 { grid-row: auto; }
-    .tall { grid-row: auto; }
-    .cell h2 { font-size: 1.6em; }
-    .nav span { padding: 6px 10px; font-size: 0.65em; }
+    .video-big { grid-column: span 2; grid-row: span 1; min-height: 260px; }
   }
   @media (max-width: 520px) {
     .grid { grid-template-columns: 1fr; }
-    .span-2 { grid-column: auto; }
+    .video-big { grid-column: auto; grid-row: auto; min-height: 220px; }
   }
 </style>
 </head>
@@ -150,55 +99,19 @@
 </div>
 
 <div class="grid">
-  <!-- Фото-блок 1 -->
-  <div class="cell photo span-row-2 tall">
-    <img src="tony4.jpg" alt="Tony Stark">
-  </div>
-
-  <!-- Фото-блок 2 -->
-  <div class="cell photo blue">
-    <img src="tony5.jpg" alt="Iron Man">
-  </div>
-
-  <!-- Видео-блок вместо третьего фото -->
-  <div class="cell photo red">
+  <!-- Большой видео-блок -->
+  <div class="cell video-big">
     <video autoplay loop muted playsinline>
       <source src="reactor.mp4" type="video/mp4">
     </video>
   </div>
 
-  <!-- Жёлтый -->
-  <div class="cell yellow">
-    <div class="emoji">⚡</div>
-    <h2>Реактор</h2>
-    <p>Дуговой реактор в груди.</p>
-  </div>
-
-  <!-- Голубой -->
-  <div class="cell lightblue">
-    <div class="emoji">🧠</div>
-    <h2>J.A.R.V.I.S.</h2>
-    <p>Искусственный интеллект.</p>
-  </div>
-
-  <!-- Фиолетовый -->
-  <div class="cell purple">
-    <div class="emoji">💬</div>
-    <h2>«Я — Железный человек»</h2>
-  </div>
-
-  <!-- Оранжевый -->
-  <div class="cell orange span-2">
-    <h2>Armor</h2>
-    <div class="mini-grid">
-      <div class="mini"><span class="icon">🦾</span>Mark I</div>
-      <div class="mini"><span class="icon">🦿</span>Mark III</div>
-      <div class="mini"><span class="icon">⚙️</span>Mark XLII</div>
-      <div class="mini"><span class="icon">🔴</span>Mark L</div>
-      <div class="mini"><span class="icon">⚡</span>Mark LXXXV</div>
-      <div class="mini"><span class="icon">🤖</span>Hulkbuster</div>
-    </div>
-  </div>
+  <!-- Картинки -->
+  <div class="cell"><img src="tony1.jpg" alt=""></div>
+  <div class="cell"><img src="tony2.jpg" alt=""></div>
+  <div class="cell"><img src="tony3.jpg" alt=""></div>
+  <div class="cell"><img src="tony4.jpg" alt=""></div>
+  <div class="cell"><img src="tony5.jpg" alt=""></div>
 </div>
 
 <script>
